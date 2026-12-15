@@ -34,7 +34,7 @@ function TaskForm({ onAddTask }) {
   }
 
   return (
-    <form className="kartu" onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit}>
       <div className="baris">
         <input
           type="text"

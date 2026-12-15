@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 import TaskForm from "./components/TaskForm";
+import TaskList from "./components/TaskList";
 
 const STORAGE_KEY = "kanban-mandiri-tasks";
 
@@ -32,6 +33,18 @@ function App() {
     setTasks((prevTasks) => [...prevTasks, newTask]);
   }
 
+  function handleToggleTask(id) {
+    setTasks((prevTasks) =>
+      prevTasks.map((task) =>
+        task.id === id ? { ...task, completed: !task.completed } : task
+      )
+    );
+  }
+
+  function handleDeleteTask(id) {
+    setTasks((prevTasks) => prevTasks.filter((task) => task.id !== id));
+  }
+
   return (
     <div className="wadah">
       <header className="header-app">
@@ -39,12 +52,18 @@ function App() {
         <p>Catat tugas praktikum berprioritas dengan penyimpanan otomatis.</p>
       </header>
 
-      <TaskForm onAddTask={handleAddTask} />
+      <section className="kartu">
+        <h2>Tambah Tugas Baru</h2>
+        <TaskForm onAddTask={handleAddTask} />
+      </section>
 
       <section className="kartu">
-        <p className="kosong">
-          Total tugas tersimpan: <strong>{tasks.length}</strong>
-        </p>
+        <h2>Daftar Tugas</h2>
+        <TaskList
+          tasks={tasks}
+          onToggleTask={handleToggleTask}
+          onDeleteTask={handleDeleteTask}
+        />
       </section>
     </div>
   );
