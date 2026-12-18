@@ -48,7 +48,7 @@ function App() {
   return (
     <div className="wadah">
       <header className="header-app">
-        <h1>Papan Kanban Mandiri</h1>
+        <h1>Papan Kanban Praktikum Web</h1>
         <p>Catat tugas praktikum berprioritas dengan penyimpanan otomatis.</p>
       </header>
 
