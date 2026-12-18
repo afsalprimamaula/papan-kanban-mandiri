@@ -30,10 +30,12 @@ function TaskList({ tasks, onToggleTask, onDeleteTask }) {
   });
 
   const completedCount = tasks.filter((task) => task.completed).length;
+  const completionPercentage =
+    tasks.length === 0 ? 0 : Math.round((completedCount / tasks.length) * 100);
 
   return (
     <div>
-      <div className="baris" style={{ marginBottom: "0.75rem" }}>
+      <div className="baris baris-pencarian">
         <input
           type="text"
           className="input"
@@ -44,11 +46,8 @@ function TaskList({ tasks, onToggleTask, onDeleteTask }) {
         />
       </div>
 
-      <div
-        className="baris"
-        style={{ justifyContent: "space-between", alignItems: "center" }}
-      >
-        <div className="baris">
+      <div className="baris baris-filter">
+        <div className="baris grup-filter">
           {FILTER_OPTIONS.map((status) => (
             <button
               key={status}
@@ -60,9 +59,23 @@ function TaskList({ tasks, onToggleTask, onDeleteTask }) {
             </button>
           ))}
         </div>
-        <span style={{ fontSize: "0.875rem", color: "#475569" }}>
-          {completedCount} dari {tasks.length} selesai
+        <span className="ringkasan-progres">
+          {completedCount} dari {tasks.length} selesai ({completionPercentage}%)
         </span>
+      </div>
+
+      <div
+        className="progress-track"
+        role="progressbar"
+        aria-valuenow={completionPercentage}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label="Progres penyelesaian tugas"
+      >
+        <div
+          className="progress-fill"
+          style={{ width: `${completionPercentage}%` }}
+        />
       </div>
 
       {filteredTasks.length === 0 ? (
