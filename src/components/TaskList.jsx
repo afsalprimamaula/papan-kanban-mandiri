@@ -12,17 +12,38 @@ const FILTER_OPTIONS = ["Semua", "Aktif", "Selesai"];
  */
 function TaskList({ tasks, onToggleTask, onDeleteTask }) {
   const [filter, setFilter] = useState("Semua");
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filteredTasks = tasks.filter((task) => {
-    if (filter === "Aktif") return !task.completed;
-    if (filter === "Selesai") return task.completed;
-    return true;
+    const matchesFilter =
+      filter === "Aktif"
+        ? !task.completed
+        : filter === "Selesai"
+          ? task.completed
+          : true;
+    const matchesSearch =
+      normalizedQuery === "" ||
+      task.title.toLowerCase().includes(normalizedQuery);
+    return matchesFilter && matchesSearch;
   });
 
   const completedCount = tasks.filter((task) => task.completed).length;
 
   return (
     <div>
+      <div className="baris" style={{ marginBottom: "0.75rem" }}>
+        <input
+          type="text"
+          className="input"
+          placeholder="Cari judul tugas..."
+          aria-label="Cari judul tugas"
+          value={searchQuery}
+          onChange={(event) => setSearchQuery(event.target.value)}
+        />
+      </div>
+
       <div
         className="baris"
         style={{ justifyContent: "space-between", alignItems: "center" }}

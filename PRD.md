@@ -21,6 +21,11 @@ Aplikasi manajemen tugas praktikum berbasis React untuk mencatat tugas berpriori
 - **Tampilan Item**: menampilkan judul tugas, status selesai, serta badge warna sesuai prioritas (`"Tinggi"`, `"Sedang"`, `"Rendah"`).
 - **Keadaan Kosong**: menampilkan pesan kosong apabila tidak ada tugas yang sesuai filter atau daftar tugas masih kosong.
 
+### Iterasi 3 — Fitur Pencarian Tugas (`src/components/TaskList.jsx`)
+- **Search Bar Real-time**: menyediakan input pencarian teks (`placeholder="Cari judul tugas..."`, menggunakan class `input`) pada komponen `TaskList.jsx` untuk menyaring tugas secara langsung berdasarkan `title` (case-insensitive).
+- **Kombinasi Filter**: hasil pencarian bekerja bersama filter status (`"Semua"`, `"Aktif"`, `"Selesai"`) sehingga hanya menampilkan tugas yang memenuhi kedua kriteria.
+- **Keadaan Kosong**: menampilkan pesan kosong jika tidak ada tugas yang cocok dengan kata kunci pencarian maupun filter status.
+
 ## 3. Kontrak Struktur Data JSON
 State `tasks` pada `src/App.jsx` berisi array objek dengan struktur persis sebagai berikut:
 
